@@ -17,6 +17,8 @@ def create_app(
     upload_dir: str | Path = UPLOAD_DIR,
     export_dir: str | Path | None = None,
     seed_legacy: bool = True,
+    *,
+    warm_cache: bool = True,
 ) -> Flask:
     app = Flask(__name__, template_folder=str(APP_DIR / "templates"))
     app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
@@ -29,6 +31,7 @@ def create_app(
         store.seed_from_legacy_files(genotypes_path=genotypes_path)
     app.config["PHENOTYPE_STORE"] = store
     _clear_snps_cache()
-    start_background_refresh(store)
+    if warm_cache:
+        start_background_refresh(store)
     register_routes(app, store, genotypes_path, upload_dir, export_dir, fetch_snp_record)
     return app

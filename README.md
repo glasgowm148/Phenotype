@@ -16,6 +16,8 @@
 
 Phenotype is a local genome annotation app for inspecting SNPs without pushing raw genotype data to a hosted service. It combines imported genotypes with cached sources such as ClinVar, SNPedia, VEP, and Promethease-style reports.
 
+[Follow one fictional record](examples/) through import, search and display. The example uses temporary storage and runs offline.
+
 ## What It Does
 
 - Upload a 23andMe or Ancestry-style genome file.
@@ -49,7 +51,13 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-Run the app:
+Try the [one-record example](examples/) without a genome file or a running server.
+
+```bash
+python examples/one_record.py
+```
+
+Run the app locally with Flask.
 
 ```bash
 cd src/phenotype-web
